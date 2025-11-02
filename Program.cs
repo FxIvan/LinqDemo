@@ -1,0 +1,131 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace EjemplosLINQ
+{
+    // Clase usada en algunos ejemplos
+    public class Cliente
+    {
+        public string Nombre { get; set; }
+        public int Edad { get; set; }
+    }
+
+    public class Producto
+    {
+        public string Nombre { get; set; }
+        public double Precio { get; set; }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== EJEMPLOS LINQ EN C# ===\n");
+
+            // =====================================================
+            // 1️⃣ Filtrar números pares
+            // =====================================================
+            int[] numeros = { 1, 2, 3, 4, 5, 6, 7 };
+
+            var pares = from n in numeros
+                        where n % 2 == 0
+                        select n;
+
+            Console.WriteLine("1️⃣ Números pares:");
+            foreach (var n in pares)
+                Console.WriteLine(n);
+
+            // =====================================================
+            // 2️⃣ Contar resultados con Count()
+            // =====================================================
+            int cantidadPares = (from n in numeros
+                                 where n % 2 == 0
+                                 select n).Count();
+
+            Console.WriteLine($"\n2️⃣ Cantidad de números pares: {cantidadPares}");
+
+            // =====================================================
+            // 3️⃣ Transformar resultados con Select()
+            // =====================================================
+            string[] nombres = { "Ana", "Carlos", "Pedro" };
+
+            var nombresMayuscula = from n in nombres
+                                   select n.ToUpper();
+
+            Console.WriteLine("\n3️⃣ Nombres en mayúsculas:");
+            foreach (var nombre in nombresMayuscula)
+                Console.WriteLine(nombre);
+
+            // =====================================================
+            // 4️⃣ Ordenar resultados con orderby
+            // =====================================================
+            string[] nombresDesordenados = { "Lucía", "Ana", "Carlos" };
+
+            var ordenados = from n in nombresDesordenados
+                            orderby n
+                            select n;
+
+            Console.WriteLine("\n4️⃣ Nombres ordenados alfabéticamente:");
+            foreach (var nombre in ordenados)
+                Console.WriteLine(nombre);
+
+            // =====================================================
+            // 5️⃣ LINQ con objetos (List<Cliente>)
+            // =====================================================
+            List<Cliente> clientes = new List<Cliente>
+            {
+                new Cliente { Nombre = "Ana", Edad = 25 },
+                new Cliente { Nombre = "Carlos", Edad = 40 },
+                new Cliente { Nombre = "Lucía", Edad = 30 }
+            };
+
+            var mayoresDe30 = from c in clientes
+                              where c.Edad > 30
+                              orderby c.Nombre
+                              select c;
+
+            Console.WriteLine("\n5️⃣ Clientes mayores de 30 años:");
+            foreach (var cliente in mayoresDe30)
+                Console.WriteLine($"{cliente.Nombre} - {cliente.Edad} años");
+
+            // =====================================================
+            // 6️⃣ Unión de datos con Concat()
+            // =====================================================
+            string[] clientesNombres = { "Ana", "Carlos" };
+            string[] proveedores = { "Laura", "Mario" };
+
+            var todos = clientesNombres.Concat(proveedores);
+
+            Console.WriteLine("\n6️⃣ Clientes y proveedores (unidos con Concat):");
+            foreach (var persona in todos)
+                Console.WriteLine(persona);
+
+            // =====================================================
+            // 7️⃣ Creación de nuevos tipos con select (tipo anónimo)
+            // =====================================================
+            List<Producto> productos = new List<Producto>
+            {
+                new Producto { Nombre = "Café", Precio = 1200 },
+                new Producto { Nombre = "Azúcar", Precio = 800 },
+                new Producto { Nombre = "Yerba", Precio = 1500 }
+            };
+
+            var resumen = from p in productos
+                          select new
+                          {
+                              p.Nombre,
+                              PrecioFinal = p.Precio * 1.21  // +21% IVA
+                          };
+
+            Console.WriteLine("\n7️⃣ Resumen de productos con IVA:");
+            foreach (var item in resumen)
+                Console.WriteLine($"{item.Nombre}: ${item.PrecioFinal}");
+
+            // =====================================================
+            // 🎯 FIN
+            // =====================================================
+            Console.WriteLine("\n=== Fin de los ejemplos LINQ ===");
+        }
+    }
+}
