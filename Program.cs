@@ -24,21 +24,28 @@ namespace EjemplosLINQ
             Console.WriteLine("=== EJEMPLOS LINQ EN C# ===\n");
 
             // =====================================================
-            // 1️⃣ Filtrar números pares
+            // 1️ Filtrar números pares
             // =====================================================
+            /*
+             * La cláusula from especifica la fuente de datos, la cláusula where aplica el filtro
+             * y la cláusula select especifica el tipo de los elementos devueltos.
+             */
             int[] numeros = { 1, 2, 3, 4, 5, 6, 7 };
 
             var pares = from n in numeros
                         where n % 2 == 0
                         select n;
 
-            Console.WriteLine("1️⃣ Números pares:");
+            Console.WriteLine("1️ Números pares:");
             foreach (var n in pares)
                 Console.WriteLine(n);
 
             // =====================================================
-            // 2️⃣ Contar resultados con Count()
+            // 2️ Contar resultados con Count()
             // =====================================================
+            /*
+                Count() → devuelve la cantidad de elementos.
+             */
             int cantidadPares = (from n in numeros
                                  where n % 2 == 0
                                  select n).Count();
@@ -46,32 +53,38 @@ namespace EjemplosLINQ
             Console.WriteLine($"\n2️⃣ Cantidad de números pares: {cantidadPares}");
 
             // =====================================================
-            // 3️⃣ Transformar resultados con Select()
+            // 3️ Transformar resultados con Select()
             // =====================================================
+            /*
+                Select() → transforma los elementos en una nueva forma.
+             */
             string[] nombres = { "Ana", "Carlos", "Pedro" };
 
             var nombresMayuscula = from n in nombres
                                    select n.ToUpper();
 
-            Console.WriteLine("\n3️⃣ Nombres en mayúsculas:");
+            Console.WriteLine("\n3️ Nombres en mayúsculas:");
             foreach (var nombre in nombresMayuscula)
                 Console.WriteLine(nombre);
 
             // =====================================================
-            // 4️⃣ Ordenar resultados con orderby
+            // 4️ Ordenar resultados con orderby
             // =====================================================
+            /*
+                OrderBy() / OrderByDescending() → ordena los resultados.
+             */
             string[] nombresDesordenados = { "Lucía", "Ana", "Carlos" };
 
             var ordenados = from n in nombresDesordenados
                             orderby n
                             select n;
 
-            Console.WriteLine("\n4️⃣ Nombres ordenados alfabéticamente:");
+            Console.WriteLine("\n4️ Nombres ordenados alfabéticamente:");
             foreach (var nombre in ordenados)
                 Console.WriteLine(nombre);
 
             // =====================================================
-            // 5️⃣ LINQ con objetos (List<Cliente>)
+            // 5️ LINQ con objetos (List<Cliente>)
             // =====================================================
             List<Cliente> clientes = new List<Cliente>
             {
@@ -90,8 +103,11 @@ namespace EjemplosLINQ
                 Console.WriteLine($"{cliente.Nombre} - {cliente.Edad} años");
 
             // =====================================================
-            // 6️⃣ Unión de datos con Concat()
+            // 6️ Unión de datos con Concat()
             // =====================================================
+            /*
+                Se puede usar la cláusula join o el método de extensión Concat() dependiendo de si se necesita una unión relacional o una concatenación de secuencias.
+             */
             string[] clientesNombres = { "Ana", "Carlos" };
             string[] proveedores = { "Laura", "Mario" };
 
@@ -102,7 +118,7 @@ namespace EjemplosLINQ
                 Console.WriteLine(persona);
 
             // =====================================================
-            // 7️⃣ Creación de nuevos tipos con select (tipo anónimo)
+            // 7️ Creación de nuevos tipos con select (tipo anónimo)
             // =====================================================
             List<Producto> productos = new List<Producto>
             {
@@ -123,7 +139,7 @@ namespace EjemplosLINQ
                 Console.WriteLine($"{item.Nombre}: ${item.PrecioFinal}");
 
             // =====================================================
-            // 🎯 FIN
+            // FIN
             // =====================================================
             Console.WriteLine("\n=== Fin de los ejemplos LINQ ===");
         }
